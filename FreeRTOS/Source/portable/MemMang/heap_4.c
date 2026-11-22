@@ -350,6 +350,8 @@ void *pvPortMallocExt(size_t xWantedSize, unsigned int heapTag) /* << EST */
         } else {
             SEGGER_SYSVIEW_HeapAlloc(ucHeap, pvReturn, xWantedSize);
         }
+        /* Prevent compiler warnings when trace macros are not used. */
+        ( void ) xAllocatedBlockSize;
 #else
         traceMALLOC( pvReturn, xAllocatedBlockSize );
         
