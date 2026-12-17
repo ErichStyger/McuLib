@@ -176,7 +176,7 @@
   #define McuShellUart_CONFIG_UART_IRQ_NUMBER               LP_FLEXCOMM4_IRQn
   #define McuShellUart_CONFIG_UART_INIT                     LPUART_Init
   #ifndef McuShellUart_CONFIG_UART_GET_CLOCK_FREQ_SELECT
-    #define McuShellUart_CONFIG_UART_GET_CLOCK_FREQ_SELECT  CLOCK_GetLPFlexCommClkFreq(4u)
+    #define McuShellUart_CONFIG_UART_GET_CLOCK_FREQ_SELECT  kCLOCK_MainClk
   #endif
   #define McuShellUart_CONFIG_UART_IRQ_HANDLER              LP_FLEXCOMM4_IRQHandler
   #define McuShellUART_CONFIG_CLEAR_STATUS_FLAGS            LPUART_ClearStatusFlags
@@ -189,9 +189,11 @@
 
   #ifndef McuShellUart_CONFIG_CLOCKING_CONFIG
     #define McuShellUart_CONFIG_CLOCKING_CONFIG()  \
-      /* attach FRO 12M to FLEXCOMM4 (debug console) */ \
+      /* enable PLLCLKDIV and route it to FLEXCOMM4 for LPUART4 */ \
+      CLOCK_SetClkDiv(kCLOCK_DivPllClk, 1u); \
+      CLOCK_AttachClk(kPLL0_to_PLLCLKDIV); \
       CLOCK_SetClkDiv(kCLOCK_DivFlexcom4Clk, 1u); \
-      CLOCK_AttachClk(kFRO12M_to_FLEXCOMM4);
+      CLOCK_AttachClk(kPLL_DIV_to_FLEXCOMM4);
   #endif
 #elif McuShellUart_CONFIG_UART==McuShellUart_CONFIG_UART_MCXN153_LPUART0_P0_2_P0_3
   #include "fsl_lpuart.h"
